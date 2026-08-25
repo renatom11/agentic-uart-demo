@@ -686,3 +686,68 @@ cannot do what their text says.
 - tasks/BOARD.md
 - site/build.py
 - site/lifecycle_src.html
+
+## [J-orchestrator-0013] 2026-08-25T22:35:00Z | task:none | The lifecycle page says why it is a UART - and three pages stop claiming no campaign has run, twelve days after one did
+
+### Trigger
+Sponsor direction: add a note to the lifecycle page explaining why the
+UART project demonstrates the process rather than the NIC programme -
+the NIC is not finished and cannot carry the demonstration yet.
+
+### Inputs
+- site/lifecycle_src.html (header region, CSS, the D-binding line 572).
+- site/build.py's lifecycle data block (sub/foot), the overview page's
+  "What this does not claim" section, the benches page footer.
+- The live tree at 2644d14, recovered by fetch+reset from a rolled-back
+  checkout before any edit (third container rollback this window).
+
+### Reasoning
+Placement: the note answers a question a reader has BEFORE walking the
+beats, so it sits between the standfirst and the stage rather than in
+the footer where the other qualifications live. Styling reuses the
+page's existing --human accent, which already means "the sponsor / the
+one human" in the agents panel - the note is the sponsor's answer, so
+it takes the sponsor's colour rather than a new one. Text lives in
+build.py beside `sub` and `foot`, because that is where this page's
+prose already lives; it carries no derived figure, so nothing about it
+can go stale against the repository.
+
+SECOND, AND NOT COMMISSIONED: the round found the lifecycle footer
+still reading "No mutation campaign has run" - false since WO-0002 ran
+and false at the very commit that published the campaign (2644d14 added
+evidence.html and did not touch this sentence). Enumerating by the
+CLAIM rather than the string, per the rule banked at the NIC programme,
+found THREE live sites on three pages: the lifecycle footer, the
+overview's "What this does not claim" section, and the benches footer -
+while a fourth page rendered the campaign's full scorecard. A site
+publishing a claim its own neighbouring page refutes is worse than one
+that never made the claim. Corrected at all three, each pointing to the
+Evidence page for the dispositions rather than quoting a figure: the
+adjudication groups its own rows, and a footer that re-groups them
+publishes a second, unreviewed tally.
+
+### Actions
+- site/lifecycle_src.html: .whybox styles, the note block after the
+  standfirst, and the D.why binding.
+- site/build.py: the `why` text; the three stale-claim corrections.
+
+### Evidence
+- `grep -c "No mutation campaign has run" site/build.py` -> 0.
+- `python3 site/build.py` -> "site built · 23 commits · 114 files · 609
+  checks · 17 requirements · 23 journal entries", exit 0.
+- Rendered lifecycle.html: whybox markup 1, id="why" 1, data.why
+  present; the stale string absent from all five published pages.
+- Headless-chromium screenshot of the built page reviewed before commit.
+
+### Outcome
+The page now states why the demonstration is a UART, and three pages
+stop contradicting a fourth. No figure moved; no claim was strengthened.
+
+### Open-questions
+- The overview and benches wording was corrected without re-measuring
+  the campaign - deliberately, since both now defer to the Evidence
+  page rather than restating a result.
+
+### Files-in-this-commit
+- site/build.py
+- site/lifecycle_src.html

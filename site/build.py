@@ -540,11 +540,22 @@ def main():
                    f'sponsor. {len(steps)} beats — and each beat is an actual commit in this repository, '
                    f'with the files it really added and the seat named in its own trailer. Press play, '
                    f'or drag the scrubber. Click any seat, group, box or file.',
+            'why': f'The process on this page is not a rehearsal — it is the one running on a real '
+                   f'programme: a 10G network interface card, designed by this same agent organisation '
+                   f'under the same protocol, journals and gates. <b>That programme is not finished, so '
+                   f'it cannot be shown end to end yet.</b> A lifecycle page built from it today would '
+                   f'stop in the middle of a module, which shows a method working rather than a method '
+                   f'completing. uart_lite was chosen because it is small enough to carry the whole way '
+                   f'— specification, review, blind testbench, a real bug, a mutation campaign, a passing '
+                   f'suite in CI — inside one finished project. What is demonstrated here is the '
+                   f'<b>method, shown whole on a design that fits</b>; the NIC is where the same method '
+                   f'is doing the work that is not yet done.',
             'foot': f'Every figure on this page is read out of the repository at build time — the commit '
                     f'list, the per-commit file sets, the requirement rows and the {total} check results '
                     f'— and rebuilt by CI from a live suite run. <br><br><b>What this page does not '
-                    f'claim.</b> No mutation campaign has run, so nothing establishes in general that '
-                    f'these benches would catch a defect; one real find is not a detection rate. Nothing '
+                    f'claim.</b> A mutation campaign has run (WO-0002) and its per-class adjudication is '
+                    f'on the <a href="evidence.html">Evidence</a> page — read the dispositions there; the '
+                    f'campaign found real gaps, and no single figure from it is a detection rate. Nothing '
                     f'has been synthesised. Only the testbench was written under genuine session-level '
                     f'blinding. The module-ready gate is recorded <b>unsigned</b> for exactly these '
                     f'reasons.'}
@@ -685,8 +696,10 @@ rather than by the design's own transmitter, because a receiver checked against 
 shares a time base with its stimulus and can only prove it agrees with itself.</p>
 
 <h2>What this does not claim</h2>
-<p>No mutation campaign has run, so nothing establishes in general that these benches would catch a
-defect; one real find is not a detection rate. Nothing has been synthesised — Icarus simulates only,
+<p>A mutation campaign has run (WO-0002) and its per-class adjudication is on the
+<a href="evidence.html">Evidence</a> page — it found real gaps in these benches, including checks
+that could not fail. Read the dispositions there; no single figure from it is a detection rate.
+Nothing has been synthesised — Icarus simulates only,
 so every area and timing claim is unverified. And only the testbench was written under genuine
 session-level blinding. The module-ready gate is recorded <b>unsigned</b> for exactly these reasons.</p>
 
@@ -813,8 +826,9 @@ aggregate &ldquo;does the pattern match&rdquo; assertion would have gone green o
 
 <div class="foot">Sources are read out of <code>test/</code> at build time and highlighted
 here; the check counts come from a real simulator run in CI, never from a figure typed by hand.
-No mutation campaign has run, so nothing here establishes in general that these benches would catch
-a defect — one real find is not a detection rate.
+A mutation campaign has run against these benches (WO-0002) and found real gaps in them — its
+per-class adjudication is on the <a href="evidence.html">Evidence</a> page, and no single figure
+from it is a detection rate.
 <a class="top" href="#top">&uarr; back to top</a></div>
 </div></body></html>
 """
